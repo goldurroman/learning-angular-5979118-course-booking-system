@@ -1,0 +1,17 @@
+    <div class="course-card">
+        <h3>{{course.title}}</h3>
+        <img [src]="course.img" alt="Course Image" width="200">
+        <p>{{course.description}}</p>
+        <p>{{course.price | currency:'USD'}}</p>
+        <p>{{course.date | date:'longDate'}}</p>
+        <p [hidden]="!course.soldOut">Sold Out</p>
+
+        @if ( course && course.price < 50) {
+            <div class="special-offer">Special Offer!</div>
+        }
+        @if (course.onSale) {
+            <div class="on-sale">On Sale!</div>
+        }
+        <button (click)="onCourseAdded(course)">Add to Wishlist</button>
+        <button [disabled]="course.soldOut" (click)="onCourseBooked(course)">Book Course</button>
+    </div>

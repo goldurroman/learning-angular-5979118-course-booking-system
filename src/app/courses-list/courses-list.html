@@ -1,0 +1,19 @@
+<p>courses-list works!</p>
+<h2>{{title}}</h2>
+<div class="wishlist-banner">
+    @for (course of wishlist; track course.title) {
+        <span class="wishlist-item">{{course.title}}</span>
+    }
+</div>
+
+@for (course of courses; track course.id) {
+    <app-course-card [course]="course" (courseBooked)="onCourseBooked($event)" (courseAdded)="onCourseAdded($event)"></app-course-card>
+}
+
+<div class="course-item">
+    <h3>PROFESSIONAL Angular</h3>
+    <p>Learn Angular in this course</p>
+    <p>100 </p>
+    <p>02-01-2025</p>
+    <button>View Details</button>
+</div>
