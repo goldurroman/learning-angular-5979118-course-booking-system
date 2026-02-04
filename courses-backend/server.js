@@ -30,7 +30,15 @@ function saveData(data) {
 // Get all courses
 app.get('/courses', (req, res) => {
     const data = loadData();
-    res.json(data.courses);
+    let courses = data.courses;
+
+    const descritpionFilter = req.query.description;
+    if (descritpionFilter) {
+        courses = courses.filter(course =>
+            course.description.toLowerCase().includes(descritpionFilter.toLowerCase())
+        );
+    }
+    res.json(courses);
 });
 
 // Get a course by ID
